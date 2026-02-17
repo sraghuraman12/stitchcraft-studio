@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-Layer Multi-Agent Architecture - Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background: #f7fafc;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav h2 {
+            margin-bottom: 1rem;
+            color: #2d3748;
+        }
+
+        nav ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.5rem;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 0.5rem;
+            display: block;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        nav a:hover {
+            background: #edf2f7;
+        }
+
+        section {
+            background: white;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #4a5568;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            color: #718096;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        code {
+            background: #2d3748;
+            color: #f7fafc;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2d3748;
+            color: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .warning-box {
+            background: #fffaf0;
+            border-left: 4px solid #ed8936;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .diagram {
+            background: #edf2f7;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #edf2f7;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        .step {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+            margin-top: 3rem;
+        }
+
+        .config-example {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .badge-success { background: #48bb78; }
+        .badge-warning { background: #ed8936; }
+        .badge-info { background: #4299e1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Dual-Layer Multi-Agent Architecture</h1>
+            <p>Complete Guide to Building Applications with AI Agents</p>
+            <p style="font-size: 1rem; margin-top: 1rem; opacity: 0.8;">
+                Build-Time Orchestration + Runtime Intelligence = Next-Generation Applications
+            </p>
+        </header>
+
+        <nav>
+            <h2>📑 Table of Contents</h2>
+            <ul>
+                <li><a href="#overview">Overview & Concepts</a></li>
+                <li><a href="#architecture">Architecture Deep Dive</a></li>
+                <li><a href="#build-orchestrator">Build Orchestrator</a></li>
+                <li><a href="#runtime-agents">Runtime Agents</a></li>
+                <li><a href="#setup-claude-api">Setup: Claude API</a></li>
+                <li><a href="#setup-bedrock">Setup: AWS Bedrock</a></li>
+                <li><a href="#configuration">JSON Configuration</a></li>
+                <li><a href="#spring-boot">Example: Spring Boot</a></li>
+                <li><a href="#react">Example: React App</a></li>
+                <li><a href="#best-practices">Best Practices</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </nav>
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+            <h2>📚 Overview & Concepts</h2>
+
+            <h3>What is Dual-Layer Multi-Agent Architecture?</h3>
+            <p>
+                A dual-layer multi-agent architecture uses AI agents at two distinct stages of the application lifecycle:
+            </p>
+
+            <div class="info-box">
+                <strong>Layer 1: Build-Time Agents</strong> - AI agents that generate code, create files, and assemble the application during development.
+                <br><br>
+                <strong>Layer 2: Runtime Agents</strong> - AI agents embedded in the application that provide intelligent features when the app is running.
+            </div>
+
+            <h3>Key Benefits</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benefit</th>
+                        <th>Description</th>
+                        <th>Impact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Accelerated Development</strong></td>
+                        <td>Build-time agents generate boilerplate, structure, and initial implementation</td>
+                        <td>10x faster initial development</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Intelligent Applications</strong></td>
+                        <td>Runtime agents provide dynamic, context-aware features</td>
+                        <td>Enhanced user experience</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Consistent Quality</strong></td>
+                        <td>Agents follow best practices and patterns consistently</td>
+                        <td>Reduced bugs, better architecture</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Repeatability</strong></td>
+                        <td>Same orchestration process works across projects</td>
+                        <td>Standardized development workflow</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How It Works</h3>
+            <div class="diagram">
+Developer Creates JSON Config
+        ↓
+Build Orchestrator Reads Config
+        ↓
+Spawns Build-Time Agents
+        ↓
+Agents Generate Application Code
+        ↓
+Application Includes Runtime Agents
+        ↓
+User Runs Application
+        ↓
+Runtime Agents Provide Intelligence
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture">
+            <h2>🏗️ Architecture Deep Dive</h2>
+
+            <h3>Layer 1: Build-Time Orchestration</h3>
+            <p>
+                Build-time agents are responsible for generating the application structure, implementing features,
+                and setting up the runtime environment.
+            </p>
+
+            <h4>Build Orchestrator Components</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Responsibility</th>
+                        <th>Technology</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Coordinator</strong></td>
+                        <td>Reads config, manages agent lifecycle, handles errors</td>
+                        <td>Python, Node.js, or Java</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Specialized Agents</strong></td>
+                        <td>Generate specific parts (backend, frontend, database, etc.)</td>
+                        <td>Claude API calls with role-specific prompts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>File Manager</strong></td>
+                        <td>Creates directories, writes files, manages git</td>
+                        <td>OS file system operations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Validator</strong></td>
+                        <td>Verifies generated code compiles and tests pass</td>
+                        <td>Language-specific build tools</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="diagram">
+┌─────────────────────────────────────────────────────────┐
+│              Build Orchestrator (Coordinator)           │
+│  - Reads project-config.json                           │
+│  - Manages agent lifecycle                             │
+│  - Handles dependencies between agents                 │
+└─────────────┬───────────────────────────────────────────┘
+              │
+              ├─→ Backend Agent (Spring Boot, Node.js, etc.)
+              ├─→ Frontend Agent (React, Vue, etc.)
+              ├─→ Database Agent (Schema, migrations)
+              ├─→ Testing Agent (Unit, integration tests)
+              └─→ Documentation Agent (README, API docs)
+            </div>
+
+            <h3>Layer 2: Runtime Intelligence</h3>
+            <p>
+                Runtime agents are embedded in the generated application and provide intelligent features
+                when the application is deployed and running.
+            </p>
+
+            <h4>Runtime Agent Characteristics</h4>
+            <ul>
+                <li><strong>Embedded</strong>: Part of the application codebase</li>
+                <li><strong>API-Driven</strong>: Call Claude API (or Bedrock) at runtime</li>
+                <li><strong>Domain-Specific</strong>: Tailored to application's business logic</li>
+                <li><strong>Stateful</strong>: Can access application database and state</li>
+                <li><strong>Cacheable</strong>: Results can be cached to reduce API costs</li>
+            </ul>
+
+            <div class="success-box">
+                <strong>💡 Key Insight:</strong> Build-time agents create the code that includes runtime agents.
+                This is "agents building agents" - a powerful pattern for next-generation applications.
+            </div>
+
+            <div class="diagram">
+User Request
+    ↓
+Application Controller
+    ↓
+Runtime Agent Orchestrator
+    ↓
+Claude API / AWS Bedrock
+    ↓
+Agent with Database Access (MCP)
+    ↓
+Intelligent Response
+    ↓
+User Interface
+            </div>
+        </section>
+
+        <!-- BUILD ORCHESTRATOR -->
+        <section id="build-orchestrator">
+            <h2>⚙️ Build Orchestrator Implementation</h2>
+
+            <h3>Architecture Options</h3>
+            <p>You can implement the build orchestrator using several approaches:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Approach</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Python Script</strong></td>
+                        <td>Flexible, easy to modify, rich libraries</td>
+                        <td>Requires Python installation</td>
+                        <td>Most use cases</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Node.js Script</strong></td>
+                        <td>JavaScript ecosystem, async/await</td>
+                        <td>Callback complexity</td>
+                        <td>JavaScript-heavy teams</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Java Application</strong></td>
+                        <td>Type-safe, enterprise-ready</td>
+                        <td>More verbose, slower iteration</td>
+                        <td>Java shops, complex orchestration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Shell Script</strong></td>
+                        <td>Simple, no dependencies</td>
+                        <td>Limited error handling</td>
+                        <td>Simple projects only</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Recommended: Python Build Orchestrator</h3>
+            <p>We'll implement a Python-based orchestrator for maximum flexibility and ease of use.</p>
+
+            <h4>Directory Structure</h4>
+            <pre><code>build-orchestrator/
+├── orchestrator.py          # Main coordinator
+├── agents/
+│   ├── __init__.py
+│   ├── base_agent.py       # Base class for all agents
+│   ├── backend_agent.py    # Generates backend code
+│   ├── frontend_agent.py   # Generates frontend code
+│   ├── database_agent.py   # Generates database schema
+│   └── test_agent.py       # Generates tests
+├── providers/
+│   ├── __init__.py
+│   ├── claude_api.py       # Anthropic Claude API
+│   ├── bedrock.py          # AWS Bedrock
+│   └── local.py            # Local model (for testing)
+├── config/
+│   ├── project-templates/
+│   │   ├── spring-boot.json
+│   │   ├── react-app.json
+│   │   ├── nodejs-api.json
+│   │   └── fullstack.json
+│   └── schema.json         # JSON schema for validation
+├── utils/
+│   ├── __init__.py
+│   ├── file_manager.py     # File operations
+│   ├── git_manager.py      # Git operations
+│   └── validator.py        # Code validation
+├── requirements.txt
+└── README.md</code></pre>
+
+            <h3>Core Orchestrator Logic</h3>
+            <pre><code># orchestrator.py
+import json
+import logging
+from typing import Dict, List
+from agents import BackendAgent, FrontendAgent, DatabaseAgent, TestAgent
+from providers import get_provider
+from utils import FileManager, GitManager, Validator
+
+class BuildOrchestrator:
+    def __init__(self, config_path: str, provider: str = "claude-api"):
+        """
+        Initialize the build orchestrator.
+
+        Args:
+            config_path: Path to project-config.json
+            provider: "claude-api", "bedrock", or "local"
+        """
+        with open(config_path) as f:
+            self.config = json.load(f)
+
+        self.provider = get_provider(provider, self.config.get("provider_config", {}))
+        self.file_manager = FileManager(self.config["output_dir"])
+        self.git_manager = GitManager(self.config["output_dir"])
+        self.validator = Validator()
+
+        self.agents = self._initialize_agents()
+
+    def _initialize_agents(self) -> Dict:
+        """Create agent instances based on config."""
+        agents = {}
+
+        if self.config.get("backend"):
+            agents["backend"] = BackendAgent(self.provider, self.config["backend"])
+
+        if self.config.get("frontend"):
+            agents["frontend"] = FrontendAgent(self.provider, self.config["frontend"])
+
+        if self.config.get("database"):
+            agents["database"] = DatabaseAgent(self.provider, self.config["database"])
+
+        if self.config.get("tests"):
+            agents["test"] = TestAgent(self.provider, self.config["tests"])
+
+        return agents
+
+    def build(self):
+        """Execute the build process."""
+        logging.info(f"Starting build for: {self.config['project_name']}")
+
+        # Step 1: Initialize project structure
+        self._setup_project_structure()
+
+        # Step 2: Execute agents in dependency order
+        execution_order = self._determine_execution_order()
+
+        for agent_name in execution_order:
+            logging.info(f"Executing {agent_name} agent...")
+            agent = self.agents[agent_name]
+
+            try:
+                result = agent.execute(self.file_manager)
+
+                if not result.success:
+                    logging.error(f"{agent_name} agent failed: {result.error}")
+                    return False
+
+                logging.info(f"{agent_name} agent completed successfully")
+
+            except Exception as e:
+                logging.error(f"Exception in {agent_name} agent: {str(e)}")
+                return False
+
+        # Step 3: Validate generated code
+        if not self._validate_build():
+            logging.error("Build validation failed")
+            return False
+
+        # Step 4: Initialize git repository
+        if self.config.get("git", {}).get("initialize", True):
+            self.git_manager.initialize()
+            self.git_manager.commit("Initial commit - Generated by Build Orchestrator")
+
+        logging.info("Build completed successfully!")
+        return True
+
+    def _setup_project_structure(self):
+        """Create initial directory structure."""
+        self.file_manager.create_directory("")
+
+        if self.config.get("backend"):
+            self.file_manager.create_directory("src/main/java")
+            self.file_manager.create_directory("src/main/resources")
+            self.file_manager.create_directory("src/test/java")
+
+        if self.config.get("frontend"):
+            self.file_manager.create_directory("src/components")
+            self.file_manager.create_directory("src/pages")
+            self.file_manager.create_directory("public")
+
+        if self.config.get("database"):
+            self.file_manager.create_directory("database")
+
+    def _determine_execution_order(self) -> List[str]:
+        """Determine agent execution order based on dependencies."""
+        # Database must be created before backend
+        # Backend must exist before tests
+        order = []
+
+        if "database" in self.agents:
+            order.append("database")
+
+        if "backend" in self.agents:
+            order.append("backend")
+
+        if "frontend" in self.agents:
+            order.append("frontend")
+
+        if "test" in self.agents:
+            order.append("test")
+
+        return order
+
+    def _validate_build(self) -> bool:
+        """Validate the generated code."""
+        validation_config = self.config.get("validation", {})
+
+        if validation_config.get("compile", True):
+            if not self.validator.compile(self.config):
+                return False
+
+        if validation_config.get("test", False):
+            if not self.validator.run_tests(self.config):
+                return False
+
+        return True
+
+
+# Main entry point
+if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) < 2:
+        print("Usage: python orchestrator.py <config.json> [provider]")
+        sys.exit(1)
+
+    config_path = sys.argv[1]
+    provider = sys.argv[2] if len(sys.argv) > 2 else "claude-api"
+
+    orchestrator = BuildOrchestrator(config_path, provider)
+    success = orchestrator.build()
+
+    sys.exit(0 if success else 1)</code></pre>
+
+            <div class="warning-box">
+                <strong>⚠️ Note:</strong> The above is a simplified implementation. The complete orchestrator
+                includes error handling, retry logic, progress tracking, and agent result caching.
+            </div>
+        </section>
+
+        <!-- RUNTIME AGENTS -->
+        <section id="runtime-agents">
+            <h2>🤖 Runtime Agents</h2>
+
+            <h3>What Are Runtime Agents?</h3>
+            <p>
+                Runtime agents are AI-powered components embedded in your application that provide intelligent
+                features while the application is running. They call Claude API (or AWS Bedrock) at runtime
+                to analyze data, make decisions, and generate insights.
+            </p>
+
+            <h3>Example: Spring Boot Runtime Agent</h3>
+            <pre><code>// AgentOrchestrator.java
+@Service
+public class AgentOrchestrator {
+
+    private final ClaudeApiClient claudeClient;
+    private final AgentLogRepository logRepository;
+
+    public AgentResult executeTask(AgentTask task) {
+        log.info("Executing agent: {}", task.getAgentType());
+
+        // Get agent prompt from configuration
+        String systemPrompt = getAgentPrompt(task.getAgentType());
+
+        // Build user prompt with context
+        String userPrompt = buildUserPrompt(task);
+
+        // Call Claude API
+        String response = claudeClient.executeAgent(systemPrompt, userPrompt);
+
+        // Parse and return result
+        AgentResult result = parseResponse(response);
+
+        // Log execution
+        logExecution(task, result);
+
+        return result;
+    }
+
+    private String getAgentPrompt(String agentType) {
+        // Load from skills.md or configuration
+        return SkillsLoader.loadPrompt(agentType);
+    }
+}</code></pre>
+
+            <h3>Runtime Agent Patterns</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pattern</th>
+                        <th>Use Case</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Data Analyzer</strong></td>
+                        <td>Analyze business data and generate insights</td>
+                        <td>Inventory recommendations, sales forecasting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Decision Maker</strong></td>
+                        <td>Make intelligent decisions based on rules and context</td>
+                        <td>Pricing optimization, resource allocation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Content Generator</strong></td>
+                        <td>Generate text, reports, or recommendations</td>
+                        <td>Report generation, email drafting</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Personalization Engine</strong></td>
+                        <td>Tailor experience to individual users</td>
+                        <td>Product recommendations, custom dashboards</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>MCP Integration for Runtime Agents</h3>
+            <p>
+                Model Context Protocol (MCP) allows runtime agents to access your application's database
+                and file system securely.
+            </p>
+
+            <div class="info-box">
+                <strong>MCP Benefits:</strong>
+                <ul>
+                    <li>Agents can query database directly (read-only or read-write)</li>
+                    <li>Agents can read application files for context</li>
+                    <li>Standardized protocol works across different AI providers</li>
+                    <li>Secure, sandboxed access with configurable permissions</li>
+                </ul>
+            </div>
+
+            <pre><code>// .claude/settings.json (MCP Configuration)
+{
+  "mcpServers": {
+    "sqlite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sqlite",
+        "--db-path",
+        "/path/to/database.db"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/path/to/project"
+      ]
+    }
+  }
+}</code></pre>
+        </section>
+
+        <!-- CLAUDE API SETUP -->
+        <section id="setup-claude-api">
+            <h2>🔧 Setup: Claude API (Anthropic)</h2>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>Anthropic API account</li>
+                <li>API key with sufficient credits</li>
+                <li>Python 3.9+ or Node.js 18+</li>
+            </ul>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Get Your API Key</strong>
+                <ol style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Go to <a href="https://console.anthropic.com/" target="_blank">https://console.anthropic.com/</a></li>
+                    <li>Sign up or log in</li>
+                    <li>Navigate to API Keys</li>
+                    <li>Create a new key (starts with <code>sk-ant-...</code>)</li>
+                    <li>Copy and store securely</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Install SDK</strong>
+                <pre><code># Python
+pip install anthropic
+
+# Node.js
+npm install @anthropic-ai/sdk</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Configure Provider</strong>
+                <pre><code># providers/claude_api.py
+import anthropic
+from typing import Dict, Optional
+
+class ClaudeAPIProvider:
+    def __init__(self, config: Dict):
+        self.api_key = config.get("api_key") or os.environ.get("ANTHROPIC_API_KEY")
+        self.model = config.get("model", "claude-sonnet-4-5-20250929")
+        self.max_tokens = config.get("max_tokens", 4096)
+
+        self.client = anthropic.Anthropic(api_key=self.api_key)
+
+    def execute_agent(self, system_prompt: str, user_prompt: str,
+                      tools: Optional[list] = None) -> str:
+        """Execute an agent via Claude API."""
+
+        message = self.client.messages.create(
+            model=self.model,
+            max_tokens=self.max_tokens,
+            system=system_prompt,
+            messages=[
+                {"role": "user", "content": user_prompt}
+            ],
+            tools=tools or []
+        )
+
+        # Extract text response
+        if message.content and len(message.content) > 0:
+            return message.content[0].text
+
+        return ""
+
+    def execute_with_streaming(self, system_prompt: str, user_prompt: str):
+        """Execute with streaming response."""
+
+        with self.client.messages.stream(
+            model=self.model,
+            max_tokens=self.max_tokens,
+            system=system_prompt,
+            messages=[{"role": "user", "content": user_prompt}]
+        ) as stream:
+            for text in stream.text_stream:
+                yield text</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Create Project Config</strong>
+                <pre><code>{
+  "provider": "claude-api",
+  "provider_config": {
+    "api_key": "${ANTHROPIC_API_KEY}",
+    "model": "claude-sonnet-4-5-20250929",
+    "max_tokens": 4096
+  }
+}</code></pre>
+            </div>
+
+            <div class="success-box">
+                <strong>✅ Cost Optimization:</strong> Use <code>claude-haiku</code> for simple tasks and
+                <code>claude-sonnet</code> for complex reasoning. Cache common prompts to reduce costs by 90%.
+            </div>
+        </section>
+
+        <!-- AWS BEDROCK SETUP -->
+        <section id="setup-bedrock">
+            <h2>☁️ Setup: AWS Bedrock</h2>
+
+            <h3>Why AWS Bedrock?</h3>
+            <ul>
+                <li><strong>Enterprise-Ready</strong>: Built-in security, compliance, and monitoring</li>
+                <li><strong>Cost Control</strong>: Use AWS billing and budgets</li>
+                <li><strong>Integration</strong>: Works with existing AWS infrastructure</li>
+                <li><strong>Private</strong>: Data stays in your AWS account</li>
+                <li><strong>Multiple Models</strong>: Access Claude and other models</li>
+            </ul>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>AWS account with Bedrock access</li>
+                <li>IAM permissions for Bedrock</li>
+                <li>Claude models enabled in your region</li>
+                <li>AWS CLI configured</li>
+            </ul>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Enable Claude in AWS Bedrock</strong>
+                <ol style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Go to AWS Console → Bedrock</li>
+                    <li>Select your region (us-east-1, us-west-2, etc.)</li>
+                    <li>Navigate to "Model access"</li>
+                    <li>Request access to Claude models:
+                        <ul>
+                            <li>Claude 3.5 Sonnet</li>
+                            <li>Claude 3 Haiku (optional, for cost optimization)</li>
+                        </ul>
+                    </li>
+                    <li>Wait for approval (usually instant for most accounts)</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Configure IAM Permissions</strong>
+                <pre><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-3-5-sonnet-*",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-3-haiku-*"
+      ]
+    }
+  ]
+}</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Install AWS SDK</strong>
+                <pre><code># Python
+pip install boto3
+
+# Node.js
+npm install @aws-sdk/client-bedrock-runtime</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Implement Bedrock Provider</strong>
+                <pre><code># providers/bedrock.py
+import boto3
+import json
+from typing import Dict, Optional
+
+class BedrockProvider:
+    def __init__(self, config: Dict):
+        self.region = config.get("region", "us-east-1")
+        self.model_id = config.get("model_id",
+            "anthropic.claude-3-5-sonnet-20241022-v2:0")
+
+        # Initialize Bedrock Runtime client
+        self.client = boto3.client(
+            service_name='bedrock-runtime',
+            region_name=self.region
+        )
+
+    def execute_agent(self, system_prompt: str, user_prompt: str,
+                      tools: Optional[list] = None) -> str:
+        """Execute an agent via AWS Bedrock."""
+
+        # Prepare request body (Claude format)
+        request_body = {
+            "anthropic_version": "bedrock-2023-05-31",
+            "max_tokens": 4096,
+            "system": system_prompt,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": user_prompt
+                }
+            ]
+        }
+
+        # Add tools if provided
+        if tools:
+            request_body["tools"] = tools
+
+        # Invoke model
+        response = self.client.invoke_model(
+            modelId=self.model_id,
+            body=json.dumps(request_body)
+        )
+
+        # Parse response
+        response_body = json.loads(response['body'].read())
+
+        # Extract text from response
+        if response_body.get('content'):
+            return response_body['content'][0]['text']
+
+        return ""
+
+    def execute_with_streaming(self, system_prompt: str, user_prompt: str):
+        """Execute with streaming response."""
+
+        request_body = {
+            "anthropic_version": "bedrock-2023-05-31",
+            "max_tokens": 4096,
+            "system": system_prompt,
+            "messages": [
+                {"role": "user", "content": user_prompt}
+            ]
+        }
+
+        response = self.client.invoke_model_with_response_stream(
+            modelId=self.model_id,
+            body=json.dumps(request_body)
+        )
+
+        # Stream events
+        for event in response['body']:
+            chunk = json.loads(event['chunk']['bytes'])
+
+            if chunk['type'] == 'content_block_delta':
+                if chunk['delta'].get('text'):
+                    yield chunk['delta']['text']</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Configure Authentication</strong>
+
+                <h4>Option A: IAM Role (Recommended for EC2/ECS)</h4>
+                <pre><code># No explicit credentials needed
+# Instance role provides automatic authentication</code></pre>
+
+                <h4>Option B: Access Keys</h4>
+                <pre><code># ~/.aws/credentials
+[default]
+aws_access_key_id = YOUR_ACCESS_KEY
+aws_secret_access_key = YOUR_SECRET_KEY
+
+# Or environment variables
+export AWS_ACCESS_KEY_ID=YOUR_ACCESS_KEY
+export AWS_SECRET_ACCESS_KEY=YOUR_SECRET_KEY
+export AWS_DEFAULT_REGION=us-east-1</code></pre>
+
+                <h4>Option C: AWS SSO</h4>
+                <pre><code># Configure SSO
+aws configure sso
+
+# Login
+aws sso login --profile your-profile</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">6</span>
+                <strong>Project Config for Bedrock</strong>
+                <pre><code>{
+  "provider": "bedrock",
+  "provider_config": {
+    "region": "us-east-1",
+    "model_id": "anthropic.claude-3-5-sonnet-20241022-v2:0",
+    "profile": "default"
+  }
+}</code></pre>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Bedrock Model IDs:</strong>
+                <ul>
+                    <li><code>anthropic.claude-3-5-sonnet-20241022-v2:0</code> - Sonnet 3.5 (recommended)</li>
+                    <li><code>anthropic.claude-3-haiku-20240307-v1:0</code> - Haiku 3 (fast, cheap)</li>
+                    <li><code>anthropic.claude-3-opus-20240229-v1:0</code> - Opus 3 (most capable)</li>
+                </ul>
+            </div>
+
+            <h3>Cost Comparison: Bedrock vs Direct API</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Direct API</th>
+                        <th>AWS Bedrock</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Claude 3.5 Sonnet</td>
+                        <td>$3/$15 per MTok</td>
+                        <td>$3/$15 per MTok</td>
+                        <td>Same pricing</td>
+                    </tr>
+                    <tr>
+                        <td>Claude 3 Haiku</td>
+                        <td>$0.25/$1.25 per MTok</td>
+                        <td>$0.25/$1.25 per MTok</td>
+                        <td>Same pricing</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4"><strong>Benefits of Bedrock:</strong> Unified billing, AWS credits applicable,
+                        better compliance, integrated monitoring (CloudWatch), VPC endpoints available</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- JSON CONFIGURATION -->
+        <section id="configuration">
+            <h2>📋 JSON Configuration Schema</h2>
+
+            <h3>Complete Configuration Example</h3>
+            <pre><code>{
+  "project_name": "my-application",
+  "project_type": "spring-boot",
+  "output_dir": "./output/my-application",
+
+  "provider": "bedrock",
+  "provider_config": {
+    "region": "us-east-1",
+    "model_id": "anthropic.claude-3-5-sonnet-20241022-v2:0"
+  },
+
+  "backend": {
+    "framework": "spring-boot",
+    "version": "3.5.0",
+    "java_version": "21",
+    "package": "com.example.myapp",
+    "features": [
+      "web",
+      "data-jpa",
+      "security",
+      "validation"
+    ],
+    "database": {
+      "type": "postgresql",
+      "host": "localhost",
+      "port": 5432,
+      "name": "myapp_db"
+    },
+    "runtime_agents": {
+      "enabled": true,
+      "agents": [
+        {
+          "name": "analytics",
+          "description": "Business analytics and reporting",
+          "operations": ["generate_report", "analyze_trends"]
+        },
+        {
+          "name": "recommendations",
+          "description": "Product recommendations",
+          "operations": ["suggest_products", "personalize"]
+        }
+      ]
+    }
+  },
+
+  "frontend": {
+    "framework": "react",
+    "version": "18",
+    "typescript": true,
+    "ui_library": "material-ui",
+    "features": [
+      "routing",
+      "state-management",
+      "authentication"
+    ]
+  },
+
+  "database": {
+    "create_schema": true,
+    "seed_data": true,
+    "migrations": true,
+    "entities": [
+      {
+        "name": "User",
+        "fields": [
+          {"name": "id", "type": "Long", "primary": true},
+          {"name": "email", "type": "String", "unique": true},
+          {"name": "name", "type": "String"}
+        ]
+      },
+      {
+        "name": "Product",
+        "fields": [
+          {"name": "id", "type": "Long", "primary": true},
+          {"name": "name", "type": "String"},
+          {"name": "price", "type": "BigDecimal"}
+        ]
+      }
+    ]
+  },
+
+  "tests": {
+    "unit": true,
+    "integration": true,
+    "e2e": false,
+    "coverage_threshold": 80
+  },
+
+  "documentation": {
+    "readme": true,
+    "api_docs": true,
+    "architecture_diagrams": true
+  },
+
+  "git": {
+    "initialize": true,
+    "gitignore_template": "java",
+    "initial_commit": true
+  },
+
+  "validation": {
+    "compile": true,
+    "test": true,
+    "lint": false
+  }
+}</code></pre>
+
+            <h3>Configuration Schema Fields</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Required</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>project_name</code></td>
+                        <td>String</td>
+                        <td>✅</td>
+                        <td>Name of the project</td>
+                    </tr>
+                    <tr>
+                        <td><code>project_type</code></td>
+                        <td>Enum</td>
+                        <td>✅</td>
+                        <td>spring-boot, react, nodejs, fullstack, etc.</td>
+                    </tr>
+                    <tr>
+                        <td><code>output_dir</code></td>
+                        <td>String</td>
+                        <td>✅</td>
+                        <td>Where to generate project files</td>
+                    </tr>
+                    <tr>
+                        <td><code>provider</code></td>
+                        <td>Enum</td>
+                        <td>✅</td>
+                        <td>claude-api, bedrock, or local</td>
+                    </tr>
+                    <tr>
+                        <td><code>provider_config</code></td>
+                        <td>Object</td>
+                        <td>✅</td>
+                        <td>Provider-specific configuration</td>
+                    </tr>
+                    <tr>
+                        <td><code>backend</code></td>
+                        <td>Object</td>
+                        <td>❌</td>
+                        <td>Backend configuration (if needed)</td>
+                    </tr>
+                    <tr>
+                        <td><code>frontend</code></td>
+                        <td>Object</td>
+                        <td>❌</td>
+                        <td>Frontend configuration (if needed)</td>
+                    </tr>
+                    <tr>
+                        <td><code>database</code></td>
+                        <td>Object</td>
+                        <td>❌</td>
+                        <td>Database schema configuration</td>
+                    </tr>
+                    <tr>
+                        <td><code>runtime_agents</code></td>
+                        <td>Object</td>
+                        <td>❌</td>
+                        <td>Runtime agent configuration</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Project Type Templates</h3>
+            <p>Pre-built templates for common project types:</p>
+
+            <div class="config-example">
+<strong>Spring Boot Template:</strong> config/project-templates/spring-boot.json
+<strong>React App Template:</strong> config/project-templates/react-app.json
+<strong>Node.js API Template:</strong> config/project-templates/nodejs-api.json
+<strong>Full Stack Template:</strong> config/project-templates/fullstack.json
+<strong>Python FastAPI Template:</strong> config/project-templates/fastapi.json
+            </div>
+
+            <h3>Extending Templates</h3>
+            <pre><code>{
+  "extends": "spring-boot",
+  "project_name": "my-custom-app",
+  "backend": {
+    "features": ["web", "data-jpa", "security", "mail"],
+    "runtime_agents": {
+      "agents": [
+        {"name": "email-assistant", "description": "Email automation"}
+      ]
+    }
+  }
+}</code></pre>
+        </section>
+
+        <!-- SPRING BOOT EXAMPLE -->
+        <section id="spring-boot">
+            <h2>🍃 Example: Spring Boot with Runtime Agents</h2>
+
+            <h3>Step-by-Step Tutorial</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Create Configuration File</strong>
+                <pre><code># project-config.json
+{
+  "project_name": "inventory-manager",
+  "project_type": "spring-boot",
+  "output_dir": "./output/inventory-manager",
+
+  "provider": "bedrock",
+  "provider_config": {
+    "region": "us-east-1",
+    "model_id": "anthropic.claude-3-5-sonnet-20241022-v2:0"
+  },
+
+  "backend": {
+    "framework": "spring-boot",
+    "version": "3.5.0",
+    "java_version": "21",
+    "package": "com.example.inventory",
+    "features": ["web", "data-jpa", "security"],
+
+    "database": {
+      "type": "sqlite",
+      "name": "inventory.db"
+    },
+
+    "runtime_agents": {
+      "enabled": true,
+      "mcp": {
+        "enabled": true,
+        "servers": ["sqlite", "filesystem"]
+      },
+      "agents": [
+        {
+          "name": "inventory-analyzer",
+          "description": "Analyze stock levels and suggest reorders",
+          "operations": ["check_stock", "suggest_reorder"]
+        },
+        {
+          "name": "report-generator",
+          "description": "Generate business intelligence reports",
+          "operations": ["sales_report", "inventory_turnover"]
+        }
+      ]
+    }
+  },
+
+  "database": {
+    "create_schema": true,
+    "seed_data": true,
+    "entities": [
+      {
+        "name": "Product",
+        "fields": [
+          {"name": "id", "type": "Long", "primary": true},
+          {"name": "name", "type": "String"},
+          {"name": "sku", "type": "String", "unique": true},
+          {"name": "quantity", "type": "Integer"},
+          {"name": "reorderThreshold", "type": "Integer"},
+          {"name": "price", "type": "BigDecimal"}
+        ]
+      }
+    ]
+  }
+}</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Run Build Orchestrator</strong>
+                <pre><code># Using Python orchestrator
+python orchestrator.py project-config.json bedrock
+
+# Output:
+# [INFO] Starting build for: inventory-manager
+# [INFO] Executing database agent...
+# [INFO] Database agent completed successfully
+# [INFO] Executing backend agent...
+# [INFO] Backend agent completed successfully
+# [INFO] Validating build...
+# [INFO] Build completed successfully!</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Review Generated Structure</strong>
+                <pre><code>output/inventory-manager/
+├── pom.xml
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/inventory/
+│   │   │   ├── InventoryManagerApplication.java
+│   │   │   ├── config/
+│   │   │   │   ├── SecurityConfig.java
+│   │   │   │   └── AgentConfig.java
+│   │   │   ├── agent/
+│   │   │   │   ├── AgentOrchestrator.java
+│   │   │   │   ├── ClaudeApiClient.java
+│   │   │   │   └── BedrockClient.java
+│   │   │   ├── controller/
+│   │   │   │   ├── ProductController.java
+│   │   │   │   └── AgentController.java
+│   │   │   ├── service/
+│   │   │   │   └── ProductService.java
+│   │   │   ├── repository/
+│   │   │   │   └── ProductRepository.java
+│   │   │   └── model/
+│   │   │       └── Product.java
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       ├── .claude/
+│   │       │   └── settings.json
+│   │       └── agent-prompts/
+│   │           ├── inventory-analyzer.md
+│   │           └── report-generator.md
+│   └── test/
+│       └── java/com/example/inventory/
+│           └── InventoryManagerApplicationTests.java
+└── database/
+    ├── schema.sql
+    └── seed_data.sql</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Test Runtime Agents</strong>
+                <pre><code># Start application
+cd output/inventory-manager
+mvn spring-boot:run
+
+# Test inventory analyzer agent
+curl -X POST http://localhost:8080/api/agents/inventory-analyzer \
+  -H "Content-Type: application/json" \
+  -d '{"operation": "check_stock"}'
+
+# Response:
+{
+  "success": true,
+  "message": "Stock analysis complete",
+  "data": {
+    "low_stock_items": [
+      {"sku": "PROD-001", "name": "Widget", "current": 5, "threshold": 10}
+    ],
+    "reorder_suggestions": [
+      {"sku": "PROD-001", "suggested_quantity": 50, "estimated_cost": 250.00}
+    ]
+  },
+  "executionTimeMs": 1243
+}</code></pre>
+            </div>
+
+            <div class="success-box">
+                <strong>✅ Success!</strong> You now have a fully functional Spring Boot application with:
+                <ul>
+                    <li>Complete CRUD operations for products</li>
+                    <li>Two intelligent runtime agents</li>
+                    <li>MCP integration for database access</li>
+                    <li>RESTful API endpoints</li>
+                    <li>Security configuration</li>
+                    <li>Unit tests</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- REACT EXAMPLE -->
+        <section id="react">
+            <h2>⚛️ Example: React App with AI Features</h2>
+
+            <h3>Build a React Dashboard with Runtime Agents</h3>
+
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Configuration</strong>
+                <pre><code>{
+  "project_name": "analytics-dashboard",
+  "project_type": "react",
+  "output_dir": "./output/analytics-dashboard",
+
+  "provider": "claude-api",
+  "provider_config": {
+    "api_key": "${ANTHROPIC_API_KEY}",
+    "model": "claude-sonnet-4-5-20250929"
+  },
+
+  "frontend": {
+    "framework": "react",
+    "version": "18",
+    "typescript": true,
+    "ui_library": "chakra-ui",
+    "features": ["routing", "state-management"],
+
+    "runtime_agents": {
+      "enabled": true,
+      "mode": "serverless",
+      "agents": [
+        {
+          "name": "data-analyst",
+          "description": "Analyze dashboard data and provide insights",
+          "operations": ["analyze_trends", "generate_summary"]
+        }
+      ]
+    }
+  },
+
+  "backend": {
+    "serverless": true,
+    "provider": "vercel",
+    "api_routes": [
+      {
+        "path": "/api/agent/analyze",
+        "agent": "data-analyst",
+        "operation": "analyze_trends"
+      }
+    ]
+  }
+}</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Generated Structure</strong>
+                <pre><code>output/analytics-dashboard/
+├── package.json
+├── tsconfig.json
+├── src/
+│   ├── components/
+│   │   ├── Dashboard.tsx
+│   │   └── AgentInsights.tsx
+│   ├── hooks/
+│   │   └── useAgent.ts
+│   ├── services/
+│   │   └── agentService.ts
+│   └── App.tsx
+└── api/
+    └── agent/
+        └── analyze.ts       # Serverless function</code></pre>
+            </div>
+
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Using Runtime Agent in React</strong>
+                <pre><code>// src/components/AgentInsights.tsx
+import { useAgent } from '../hooks/useAgent';
+
+export function AgentInsights() {
+  const { execute, loading, result } = useAgent('data-analyst');
+
+  const analyzeData = async () => {
+    const insights = await execute('analyze_trends', {
+      timeframe: 'last_30_days',
+      metrics: ['revenue', 'users', 'conversion']
+    });
+
+    console.log(insights);
+  };
+
+  return (
+    <div>
+      <button onClick={analyzeData} disabled={loading}>
+        {loading ? 'Analyzing...' : 'Get AI Insights'}
+      </button>
+
+      {result && (
+        <div>
+          <h3>Insights</h3>
+          <p>{result.summary}</p>
+        </div>
+      )}
+    </div>
+  );
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- BEST PRACTICES -->
+        <section id="best-practices">
+            <h2>✅ Best Practices</h2>
+
+            <h3>Build-Time Orchestration</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Practice</th>
+                        <th>Why</th>
+                        <th>How</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Version Control Config</strong></td>
+                        <td>Track changes, enable collaboration</td>
+                        <td>Commit project-config.json to git</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agent Result Caching</strong></td>
+                        <td>Avoid regenerating unchanged components</td>
+                        <td>Hash prompts, cache responses</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Incremental Builds</strong></td>
+                        <td>Faster iteration during development</td>
+                        <td>Only run agents for modified sections</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Validation Gates</strong></td>
+                        <td>Catch errors early</td>
+                        <td>Compile, test, lint after each agent</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rollback Capability</strong></td>
+                        <td>Recover from failed builds</td>
+                        <td>Git commits after each major step</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Runtime Agents</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Practice</th>
+                        <th>Why</th>
+                        <th>How</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Response Caching</strong></td>
+                        <td>Reduce API costs by 90%</td>
+                        <td>Cache agent results for 5-30 minutes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prompt Caching</strong></td>
+                        <td>Reuse system prompts across requests</td>
+                        <td>Use Claude's prompt caching feature</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fallback Strategies</strong></td>
+                        <td>Graceful degradation if API fails</td>
+                        <td>Return cached data or default response</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rate Limiting</strong></td>
+                        <td>Prevent abuse and control costs</td>
+                        <td>Limit agent calls per user/minute</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Monitoring & Logging</strong></td>
+                        <td>Track usage, costs, and performance</td>
+                        <td>Log all agent executions to database</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Security</h3>
+            <div class="warning-box">
+                <strong>⚠️ Security Checklist:</strong>
+                <ul>
+                    <li>✅ Never commit API keys to git</li>
+                    <li>✅ Use environment variables for secrets</li>
+                    <li>✅ Validate all user inputs before passing to agents</li>
+                    <li>✅ Implement authentication on agent endpoints</li>
+                    <li>✅ Use MCP with read-only database access when possible</li>
+                    <li>✅ Monitor for prompt injection attempts</li>
+                    <li>✅ Set token limits to prevent runaway costs</li>
+                    <li>✅ Use IAM roles instead of access keys (AWS Bedrock)</li>
+                </ul>
+            </div>
+
+            <h3>Cost Optimization</h3>
+            <div class="success-box">
+                <strong>💰 Save 90% on Runtime Agent Costs:</strong>
+                <ol>
+                    <li><strong>Use Haiku for simple tasks</strong> - 10x cheaper than Sonnet</li>
+                    <li><strong>Cache responses</strong> - Reuse results for repeated queries</li>
+                    <li><strong>Enable prompt caching</strong> - 90% cheaper for repeated prompts</li>
+                    <li><strong>Batch requests</strong> - Combine multiple operations</li>
+                    <li><strong>Set token limits</strong> - Prevent excessive responses</li>
+                    <li><strong>Monitor usage</strong> - Track costs per agent/operation</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- TROUBLESHOOTING -->
+        <section id="troubleshooting">
+            <h2>🔧 Troubleshooting</h2>
+
+            <h3>Common Issues</h3>
+
+            <h4>❌ Build Orchestrator Fails</h4>
+            <div class="step">
+                <strong>Problem:</strong> Orchestrator exits with error
+                <pre><code>ERROR: Agent execution failed: Connection timeout</code></pre>
+
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Check API key is set correctly</li>
+                    <li>Verify network connectivity</li>
+                    <li>Increase timeout in provider config</li>
+                    <li>Check rate limits (429 errors)</li>
+                    <li>Review agent logs for details</li>
+                </ul>
+            </div>
+
+            <h4>❌ AWS Bedrock Access Denied</h4>
+            <div class="step">
+                <strong>Problem:</strong> Runtime agent fails with 403 error
+                <pre><code>AccessDeniedException: User is not authorized to perform: bedrock:InvokeModel</code></pre>
+
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Verify IAM permissions include <code>bedrock:InvokeModel</code></li>
+                    <li>Check model access is enabled in Bedrock console</li>
+                    <li>Confirm region matches in config and IAM policy</li>
+                    <li>Validate AWS credentials are configured correctly</li>
+                </ul>
+            </div>
+
+            <h4>❌ Runtime Agent Returns Empty Response</h4>
+            <div class="step">
+                <strong>Problem:</strong> Agent executes but returns no data
+
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Check agent prompt is loaded correctly</li>
+                    <li>Verify MCP servers are configured (if using database access)</li>
+                    <li>Inspect raw API response for errors</li>
+                    <li>Validate input parameters match expected format</li>
+                    <li>Check token limit isn't truncating response</li>
+                </ul>
+            </div>
+
+            <h4>❌ High Costs</h4>
+            <div class="step">
+                <strong>Problem:</strong> Runtime agents consuming too many tokens
+
+                <strong>Solutions:</strong>
+                <ul>
+                    <li>Enable response caching (5-30 min TTL)</li>
+                    <li>Enable prompt caching in Claude API</li>
+                    <li>Switch to Haiku for simple operations</li>
+                    <li>Reduce max_tokens in config</li>
+                    <li>Implement rate limiting per user</li>
+                    <li>Add monitoring alerts for cost thresholds</li>
+                </ul>
+            </div>
+
+            <h3>Debugging Tools</h3>
+            <pre><code># Enable debug logging
+export DEBUG=orchestrator:*
+
+# Test agent in isolation
+python -m agents.backend_agent --test
+
+# Validate config schema
+python -m utils.validator project-config.json
+
+# Check Bedrock connectivity
+aws bedrock list-foundation-models --region us-east-1
+
+# Monitor API costs
+aws ce get-cost-and-usage --time-period Start=2024-01-01,End=2024-01-31 \
+  --granularity MONTHLY --metrics UnblendedCost \
+  --filter '{"Service":{"Values":["Amazon Bedrock"]}}'</code></pre>
+        </section>
+
+        <footer>
+            <p>
+                <strong>Dual-Layer Multi-Agent Architecture Guide</strong><br>
+                Built with ❤️ for the future of AI-powered development<br>
+                <br>
+                Questions? Check the <a href="https://docs.anthropic.com/claude" target="_blank">Claude Documentation</a>
+                or <a href="https://docs.aws.amazon.com/bedrock/" target="_blank">AWS Bedrock Docs</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

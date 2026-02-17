@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative & Playful - 4 Variations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            min-height: 100vh;
+            padding: 3rem 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+        }
+
+        .note {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-top: 1rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .option-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+            transition: all 0.4s ease;
+        }
+
+        .option-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        }
+
+        .option-preview {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .preview-1 {
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+        }
+
+        .preview-2 {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8B42 50%, #4ECDC4 100%);
+        }
+
+        .preview-3 {
+            background: linear-gradient(135deg, #10B981 0%, #3B82F6 100%);
+        }
+
+        .preview-4 {
+            background: linear-gradient(135deg, #FF9AA2 0%, #B39DDB 50%, #9DE0AD 100%);
+        }
+
+        .option-content {
+            padding: 2.5rem;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #7C3AED, #EC4899);
+            color: white;
+            padding: 0.625rem 1.25rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .description {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .colors {
+            margin-bottom: 1.5rem;
+        }
+
+        .color-label {
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features li {
+            padding: 0.625rem 0;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .features li::before {
+            content: '✨';
+            margin-right: 0.875rem;
+            font-size: 1.25rem;
+        }
+
+        .btn-view {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+            color: white;
+            text-align: center;
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.15rem;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-view:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .best-pick {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #FCD34D;
+            color: #1F2937;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            box-shadow: 0 6px 20px rgba(252, 211, 77, 0.5);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Creative & Playful 🎨</h1>
+            <p class="subtitle">Choose your favorite color vibe!</p>
+            <p class="note">Click any option to see the full interactive design</p>
+        </header>
+
+        <div class="options-grid">
+            <!-- Version 1: Cosmic Purple -->
+            <div class="option-card">
+                <div class="option-preview preview-1">
+                    <span class="best-pick">🌟 ORIGINAL</span>
+                    ✨
+                </div>
+                <div class="option-content">
+                    <span class="version-badge">Version 1</span>
+                    <h2>Cosmic Purple</h2>
+                    <p class="description">The original creative design with cosmic purple and pink vibes. Magical animations and floating sparkles!</p>
+
+                    <div class="colors">
+                        <div class="color-label">Color Palette:</div>
+                        <div class="color-swatches">
+                            <div class="swatch" style="background: #7C3AED;"></div>
+                            <div class="swatch" style="background: #EC4899;"></div>
+                            <div class="swatch" style="background: #14B8A6;"></div>
+                            <div class="swatch" style="background: #FCD34D;"></div>
+                        </div>
+                    </div>
+
+                    <ul class="features">
+                        <li>Purple + Pink + Teal + Yellow</li>
+                        <li>Bouncing emoji animations</li>
+                        <li>Gradient text effects</li>
+                        <li>Cosmic sparkle theme</li>
+                    </ul>
+
+                    <a href="creative-v1-cosmic.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+
+            <!-- Version 2: Sunset Vibes -->
+            <div class="option-card">
+                <div class="option-preview preview-2">🌅</div>
+                <div class="option-content">
+                    <span class="version-badge">Version 2</span>
+                    <h2>Sunset Vibes</h2>
+                    <p class="description">Warm coral and orange sunset colors with turquoise accents. Perfect for a warm, inviting feel!</p>
+
+                    <div class="colors">
+                        <div class="color-label">Color Palette:</div>
+                        <div class="color-swatches">
+                            <div class="swatch" style="background: #FF6B9D;"></div>
+                            <div class="swatch" style="background: #FF8B42;"></div>
+                            <div class="swatch" style="background: #4ECDC4;"></div>
+                            <div class="swatch" style="background: #FFE66D;"></div>
+                        </div>
+                    </div>
+
+                    <ul class="features">
+                        <li>Coral + Orange + Turquoise</li>
+                        <li>Warm, cheerful atmosphere</li>
+                        <li>Quicksand friendly font</li>
+                        <li>Sunset emoji theme</li>
+                    </ul>
+
+                    <a href="creative-v2-sunset.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+
+            <!-- Version 3: Fresh & Natural -->
+            <div class="option-card">
+                <div class="option-preview preview-3">🌱</div>
+                <div class="option-content">
+                    <span class="version-badge">Version 3</span>
+                    <h2>Fresh & Natural</h2>
+                    <p class="description">Refreshing green and blue palette inspired by nature. Clean, energetic, and uplifting!</p>
+
+                    <div class="colors">
+                        <div class="color-label">Color Palette:</div>
+                        <div class="color-swatches">
+                            <div class="swatch" style="background: #10B981;"></div>
+                            <div class="swatch" style="background: #6EE7B7;"></div>
+                            <div class="swatch" style="background: #3B82F6;"></div>
+                            <div class="swatch" style="background: #FBBF24;"></div>
+                        </div>
+                    </div>
+
+                    <ul class="features">
+                        <li>Green + Mint + Blue + Yellow</li>
+                        <li>Nature-inspired theme</li>
+                        <li>Fresh, clean aesthetic</li>
+                        <li>Plant & leaf emojis</li>
+                    </ul>
+
+                    <a href="creative-v3-fresh.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+
+            <!-- Version 4: Dreamy Pastels -->
+            <div class="option-card">
+                <div class="option-preview preview-4">💫</div>
+                <div class="option-content">
+                    <span class="version-badge">Version 4</span>
+                    <h2>Dreamy Pastels</h2>
+                    <p class="description">Soft, dreamy pastel colors that feel magical. Coral, lavender, and mint for a gentle, creative vibe!</p>
+
+                    <div class="colors">
+                        <div class="color-label">Color Palette:</div>
+                        <div class="color-swatches">
+                            <div class="swatch" style="background: #FF9AA2;"></div>
+                            <div class="swatch" style="background: #B39DDB;"></div>
+                            <div class="swatch" style="background: #9DE0AD;"></div>
+                            <div class="swatch" style="background: #FFD4B2;"></div>
+                        </div>
+                    </div>
+
+                    <ul class="features">
+                        <li>Soft Coral + Lavender + Mint</li>
+                        <li>Dreamy, magical feel</li>
+                        <li>Comfortaa rounded font</li>
+                        <li>Twinkling star effects</li>
+                    </ul>
+
+                    <a href="creative-v4-dreamy.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>💡 Tip:</strong> Try each one and see which colors make you (and your wife!) smile the most!</p>
+            <p style="margin-top: 1rem; opacity: 0.9;">All designs are fully functional and ready to implement</p>
+        </footer>
+    </div>
+</body>
+</html>

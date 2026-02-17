@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option 4: Elegant Boutique - StitchCraft</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --burgundy: #800020;
+            --gold: #D4AF37;
+            --forest: #2C5F2D;
+            --ivory: #FFFFF0;
+            --warm-gray: #8B8680;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--ivory);
+            color: #333;
+        }
+
+        /* Elegant Header */
+        .header {
+            background: linear-gradient(180deg, var(--burgundy) 0%, #6B001A 100%);
+            color: var(--ivory);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 4px 20px rgba(128, 0, 32, 0.2);
+        }
+
+        .header-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .header-tagline {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .nav-menu {
+            background: white;
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            padding: 1.25rem 0;
+        }
+
+        .nav-item {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            color: var(--warm-gray);
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-item.active {
+            color: var(--burgundy);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1.4rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .nav-item:hover {
+            color: var(--burgundy);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--burgundy);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1.5rem auto 0;
+        }
+
+        /* Elegant Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-box {
+            background: white;
+            border: 1px solid #E8E4DF;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .stat-box:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-box:hover {
+            box-shadow: 0 8px 30px rgba(128, 0, 32, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--warm-gray);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--burgundy);
+            line-height: 1;
+        }
+
+        /* Luxury Banner */
+        .luxury-banner {
+            background: linear-gradient(135deg, var(--burgundy) 0%, #6B001A 100%);
+            color: var(--ivory);
+            padding: 4rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luxury-banner::before {
+            content: '✦';
+            position: absolute;
+            top: 2rem;
+            right: 3rem;
+            font-size: 4rem;
+            opacity: 0.1;
+        }
+
+        .luxury-banner::after {
+            content: '✦';
+            position: absolute;
+            bottom: 2rem;
+            left: 3rem;
+            font-size: 4rem;
+            opacity: 0.1;
+        }
+
+        .luxury-banner h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .luxury-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .btn-luxury {
+            background: var(--gold);
+            color: var(--burgundy);
+            border: none;
+            padding: 1.25rem 3rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-luxury:hover {
+            background: #F0C24A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Elegant Table */
+        .table-section {
+            background: white;
+            border: 1px solid #E8E4DF;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .table-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--burgundy);
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.25rem 1.5rem;
+            background: #FAF9F7;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--burgundy);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        td {
+            padding: 1.5rem 1.5rem;
+            border-bottom: 1px solid #F0EDE8;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #FDFCFA;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background: var(--forest);
+            color: white;
+        }
+
+        .status-pending {
+            background: var(--gold);
+            color: var(--burgundy);
+        }
+
+        .status-progress {
+            background: var(--warm-gray);
+            color: white;
+        }
+
+        .price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--burgundy);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-logo">STITCHCRAFT STUDIO</div>
+        <div class="header-tagline">Bespoke Craftsmanship</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-menu">
+        <div class="nav-item active">Dashboard</div>
+        <div class="nav-item">Inventory</div>
+        <div class="nav-item">Orders</div>
+        <div class="nav-item">Designs</div>
+        <div class="nav-item">Reports</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-title">Studio Dashboard</div>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-icon">🧵</div>
+                <div class="stat-label">Premium Fabrics</div>
+                <div class="stat-number">8</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">🎨</div>
+                <div class="stat-label">Thread Collection</div>
+                <div class="stat-number">10</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">📦</div>
+                <div class="stat-label">Active Commissions</div>
+                <div class="stat-number">6</div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-icon">✦</div>
+                <div class="stat-label">Monthly Revenue</div>
+                <div class="stat-number">$1,281</div>
+            </div>
+        </div>
+
+        <!-- Luxury Banner -->
+        <div class="luxury-banner">
+            <h2>Intelligent Inventory Curation</h2>
+            <p>Experience the precision of AI-powered analysis for your exclusive collection. Our advanced system provides bespoke insights tailored to your studio's unique needs.</p>
+            <button class="btn-luxury">Begin Analysis</button>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="table-section">
+            <div class="table-heading">Recent Commissions</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Commission</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Eagles Team</strong></td>
+                        <td>Bespoke Coozies</td>
+                        <td>24</td>
+                        <td><span class="status-badge status-completed">Completed</span></td>
+                        <td><span class="price">$288.00</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sarah Johnson</strong></td>
+                        <td>Custom Monogram</td>
+                        <td>6</td>
+                        <td><span class="status-badge status-progress">In Progress</span></td>
+                        <td><span class="price">$72.00</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dance Studio</strong></td>
+                        <td>Costume Restoration</td>
+                        <td>1</td>
+                        <td><span class="status-badge status-progress">In Progress</span></td>
+                        <td><span class="price">$45.00</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gift Shop</strong></td>
+                        <td>Artisan Bowl Holders</td>
+                        <td>12</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td><span class="price">$180.00</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

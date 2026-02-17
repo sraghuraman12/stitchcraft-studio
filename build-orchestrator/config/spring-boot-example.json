@@ -1,0 +1,168 @@
+{
+  "project_name": "my-spring-app",
+  "project_type": "spring-boot",
+  "output_dir": "./output/my-spring-app",
+
+  "provider": "bedrock",
+  "provider_config": {
+    "region": "us-east-1",
+    "model_id": "anthropic.claude-3-5-sonnet-20241022-v2:0"
+  },
+
+  "backend": {
+    "framework": "spring-boot",
+    "version": "3.5.0",
+    "java_version": "21",
+    "package": "com.example.myapp",
+    "group_id": "com.example",
+    "artifact_id": "my-spring-app",
+
+    "features": [
+      "web",
+      "data-jpa",
+      "security",
+      "validation",
+      "devtools"
+    ],
+
+    "database": {
+      "type": "postgresql",
+      "host": "localhost",
+      "port": 5432,
+      "name": "myapp_db",
+      "username": "postgres",
+      "password": "${DB_PASSWORD}"
+    },
+
+    "runtime_agents": {
+      "enabled": true,
+      "provider": "bedrock",
+      "mcp": {
+        "enabled": true,
+        "servers": ["postgresql", "filesystem"]
+      },
+      "agents": [
+        {
+          "name": "business-analytics",
+          "description": "Analyze business data and generate insights",
+          "operations": [
+            "generate_report",
+            "analyze_trends",
+            "forecast_revenue"
+          ]
+        },
+        {
+          "name": "recommendation-engine",
+          "description": "Provide intelligent recommendations",
+          "operations": [
+            "suggest_products",
+            "personalize_content"
+          ]
+        }
+      ]
+    }
+  },
+
+  "database": {
+    "create_schema": true,
+    "seed_data": true,
+    "migrations": true,
+
+    "entities": [
+      {
+        "name": "User",
+        "table_name": "users",
+        "fields": [
+          {
+            "name": "id",
+            "type": "Long",
+            "primary": true,
+            "generated": "AUTO"
+          },
+          {
+            "name": "email",
+            "type": "String",
+            "length": 255,
+            "unique": true,
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "length": 100,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": "LocalDateTime",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ]
+      },
+      {
+        "name": "Product",
+        "table_name": "products",
+        "fields": [
+          {
+            "name": "id",
+            "type": "Long",
+            "primary": true,
+            "generated": "AUTO"
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "length": 200,
+            "nullable": false
+          },
+          {
+            "name": "description",
+            "type": "String",
+            "length": 1000
+          },
+          {
+            "name": "price",
+            "type": "BigDecimal",
+            "precision": 10,
+            "scale": 2,
+            "nullable": false
+          },
+          {
+            "name": "stockQuantity",
+            "type": "Integer",
+            "nullable": false,
+            "default": "0"
+          }
+        ]
+      }
+    ]
+  },
+
+  "tests": {
+    "unit": true,
+    "integration": true,
+    "e2e": false,
+    "coverage_threshold": 80,
+    "frameworks": ["junit5", "mockito", "spring-test"]
+  },
+
+  "documentation": {
+    "readme": true,
+    "api_docs": true,
+    "openapi": true,
+    "architecture_diagrams": false
+  },
+
+  "git": {
+    "initialize": true,
+    "gitignore_template": "java",
+    "initial_commit": true
+  },
+
+  "validation": {
+    "compile": true,
+    "test": false,
+    "lint": false
+  }
+}

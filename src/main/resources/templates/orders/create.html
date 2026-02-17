@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Order - StitchCraft Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-scissors me-2"></i>StitchCraft Studio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/inventory/fabrics"><i class="fas fa-box me-1"></i> Inventory</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/orders"><i class="fas fa-shopping-cart me-1"></i> Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/designs"><i class="fas fa-palette me-1"></i> Designs</a>
+                    </li>
+                </ul>
+                <span class="navbar-text">
+                    <i class="fas fa-user-circle me-1"></i> Welcome
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col">
+                <h1><i class="fas fa-plus-circle me-2"></i>Create New Order</h1>
+                <p class="stat-note">Enter order details and customer information</p>
+            </div>
+        </div>
+
+        <div class="card border-primary">
+            <div class="card-body">
+                <form>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Customer</label>
+                            <select class="form-select" required>
+                                <option value="">Select Customer</option>
+                                <option th:each="customer : ${customers}" th:value="${customer.id}" th:text="${customer.name}">Customer Name</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Product Type</label>
+                            <select class="form-select" required>
+                                <option value="">Select Product Type</option>
+                                <option value="coozie">Coozie</option>
+                                <option value="bowl_holder">Bowl Holder</option>
+                                <option value="costume_repair">Costume Repair</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" class="form-control" value="1" min="1" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Order Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Customization Details</label>
+                        <textarea class="form-control" rows="3" placeholder="Team name, logo, personalization, etc."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" rows="2" placeholder="Additional notes or special instructions"></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/orders" class="btn btn-secondary">Cancel</a>
+                        <button type="button" class="btn btn-info" onclick="calculatePrice()">
+                            <i class="fas fa-calculator me-2"></i>Calculate Price (AI)
+                        </button>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-check me-2"></i>Create Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">StitchCraft Studio &copy; 2024 - Orchestrating Creativity with Intelligence</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script th:src="@{/js/orders.js}"></script>
+</body>
+</html>

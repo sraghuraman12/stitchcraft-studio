@@ -1,0 +1,95 @@
+{
+  "project_name": "my-react-dashboard",
+  "project_type": "react",
+  "output_dir": "./output/my-react-dashboard",
+
+  "provider": "claude-api",
+  "provider_config": {
+    "api_key": "${ANTHROPIC_API_KEY}",
+    "model": "claude-sonnet-4-5-20250929",
+    "max_tokens": 4096
+  },
+
+  "frontend": {
+    "framework": "react",
+    "version": "18",
+    "typescript": true,
+    "package_manager": "npm",
+
+    "ui_library": "chakra-ui",
+    "styling": "emotion",
+
+    "features": [
+      "routing",
+      "state-management",
+      "authentication",
+      "api-integration"
+    ],
+
+    "state_management": "zustand",
+    "router": "react-router-dom",
+
+    "runtime_agents": {
+      "enabled": true,
+      "mode": "serverless",
+      "provider": "claude-api",
+
+      "agents": [
+        {
+          "name": "data-analyst",
+          "description": "Analyze dashboard data and provide insights",
+          "operations": [
+            "analyze_trends",
+            "generate_summary",
+            "suggest_actions"
+          ]
+        },
+        {
+          "name": "chat-assistant",
+          "description": "Conversational AI assistant",
+          "operations": [
+            "answer_question",
+            "provide_help"
+          ]
+        }
+      ]
+    }
+  },
+
+  "backend": {
+    "serverless": true,
+    "provider": "vercel",
+    "api_routes": [
+      {
+        "path": "/api/agent/analyze",
+        "agent": "data-analyst",
+        "operation": "analyze_trends",
+        "method": "POST"
+      },
+      {
+        "path": "/api/agent/chat",
+        "agent": "chat-assistant",
+        "operation": "answer_question",
+        "method": "POST"
+      }
+    ]
+  },
+
+  "documentation": {
+    "readme": true,
+    "component_docs": true,
+    "storybook": false
+  },
+
+  "git": {
+    "initialize": true,
+    "gitignore_template": "node",
+    "initial_commit": true
+  },
+
+  "validation": {
+    "compile": true,
+    "test": false,
+    "lint": true
+  }
+}

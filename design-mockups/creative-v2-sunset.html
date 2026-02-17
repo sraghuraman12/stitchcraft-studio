@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative V2: Sunset Vibes - StitchCraft</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --coral: #FF6B9D;
+            --orange: #FF8B42;
+            --blue: #4ECDC4;
+            --yellow: #FFE66D;
+            --dark: #2D3142;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE6F0 100%);
+            color: var(--dark);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F5 100%);
+            padding: 1.75rem 2.5rem;
+            box-shadow: 0 6px 30px rgba(255, 107, 157, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid;
+            border-image: linear-gradient(90deg, var(--coral), var(--orange), var(--blue)) 1;
+        }
+
+        .logo {
+            font-size: 1.875rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--coral), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .nav-tab {
+            padding: 0.875rem 1.75rem;
+            border-radius: 60px;
+            font-weight: 600;
+            transition: all 0.4s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--coral), var(--orange));
+            color: white;
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+            transform: scale(1.05);
+        }
+
+        .nav-tab:not(.active) {
+            color: #6B7280;
+            background: #F9F9F9;
+        }
+
+        .nav-tab:not(.active):hover {
+            background: linear-gradient(135deg, #FFE6F0, #FFF5E6);
+            color: var(--coral);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--coral) 0%, var(--orange) 100%);
+            border-radius: 40px;
+            padding: 3.5rem;
+            color: white;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.3);
+        }
+
+        .hero::before {
+            content: '🌅';
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            font-size: 8rem;
+            opacity: 0.15;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            opacity: 0.95;
+            margin-bottom: 2.25rem;
+        }
+
+        .btn-hero {
+            background: white;
+            color: var(--coral);
+            border: none;
+            padding: 1.25rem 3rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 25px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px rgba(255, 255, 255, 0.6);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.25rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .fun-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2.75rem;
+            box-shadow: 0 12px 45px rgba(255, 107, 157, 0.12);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid transparent;
+        }
+
+        .fun-card.coral {
+            border-color: var(--coral);
+        }
+
+        .fun-card.blue {
+            border-color: var(--blue);
+        }
+
+        .fun-card.orange {
+            border-color: var(--orange);
+        }
+
+        .fun-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.25);
+        }
+
+        .card-emoji {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .card-label {
+            color: #9CA3AF;
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.875rem;
+        }
+
+        .card-number {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--coral), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .card-note {
+            background: linear-gradient(135deg, #DFFFEF, #E6F7FF);
+            color: var(--blue);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 28px;
+            padding: 3rem;
+            box-shadow: 0 12px 45px rgba(255, 107, 157, 0.12);
+            border: 3px solid #FFF5E6;
+        }
+
+        .table-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .table-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--coral), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 1rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 1.25rem;
+            color: #9CA3AF;
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1.75rem 1.25rem;
+            background: linear-gradient(135deg, #FFF9F5 0%, #FFF5E6 100%);
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        tr td:first-child {
+            border-radius: 20px 0 0 20px;
+        }
+
+        tr td:last-child {
+            border-radius: 0 20px 20px 0;
+        }
+
+        tr:hover td {
+            background: linear-gradient(135deg, #FFE6F0 0%, #FFF5E6 100%);
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            border-radius: 60px;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, var(--blue), #3BA89F);
+            color: white;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, var(--yellow), #FFD700);
+            color: var(--dark);
+        }
+
+        .status-progress {
+            background: linear-gradient(135deg, var(--coral), var(--orange));
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🌅 StitchCraft Studio</div>
+        <div class="nav-tabs">
+            <div class="nav-tab active">🏠 Home</div>
+            <div class="nav-tab">📦 Stock</div>
+            <div class="nav-tab">🛍️ Orders</div>
+            <div class="nav-tab">🎨 Gallery</div>
+            <div class="nav-tab">✨ AI Tools</div>
+        </div>
+        <div style="font-weight: 600; color: var(--coral);">👋 Hey Admin!</div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Good Vibes Only! 🌞</h1>
+            <p>Your creative sunset studio is shining bright! Ready to craft something amazing?</p>
+            <button class="btn-hero">🚀 Power Up AI Assistant</button>
+        </div>
+
+        <div class="cards-grid">
+            <div class="fun-card coral">
+                <div class="card-emoji">🧵</div>
+                <div class="card-label">Fabric Stash</div>
+                <div class="card-number">8</div>
+                <div class="card-note">🌟 Fresh arrivals!</div>
+            </div>
+
+            <div class="fun-card blue">
+                <div class="card-emoji">🎨</div>
+                <div class="card-label">Thread Rainbow</div>
+                <div class="card-number">10</div>
+                <div class="card-note">🌈 All set!</div>
+            </div>
+
+            <div class="fun-card orange">
+                <div class="card-emoji">💝</div>
+                <div class="card-label">Happy Orders</div>
+                <div class="card-number">6</div>
+                <div class="card-note">🔥 On fire!</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <div class="table-header">
+                <div class="table-title">Latest Projects 🎯</div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>Item</th>
+                        <th>Count</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Eagles Team</strong></td>
+                        <td>Cool Coozies 🥤</td>
+                        <td>24</td>
+                        <td><span class="status-pill status-completed">✓ Shipped!</span></td>
+                        <td><strong>$288.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sarah J.</strong></td>
+                        <td>Monogram Magic ✨</td>
+                        <td>6</td>
+                        <td><span class="status-pill status-progress">🔨 Crafting</span></td>
+                        <td><strong>$72.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dance Studio</strong></td>
+                        <td>Costume Fix 💃</td>
+                        <td>1</td>
+                        <td><span class="status-pill status-progress">🔨 Crafting</span></td>
+                        <td><strong>$45.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gift Shop</strong></td>
+                        <td>Bowl Cozies 🥣</td>
+                        <td>12</td>
+                        <td><span class="status-pill status-pending">⏰ Up Next</span></td>
+                        <td><strong>$180.00</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

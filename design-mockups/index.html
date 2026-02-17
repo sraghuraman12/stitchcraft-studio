@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StitchCraft Studio - Design Options</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 3rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+        }
+
+        .option-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .option-preview {
+            height: 300px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preview-1 { background: linear-gradient(135deg, #FF6B6B 0%, #95B8A3 100%); }
+        .preview-2 { background: linear-gradient(135deg, #1B2845 0%, #FFD6E0 100%); }
+        .preview-3 { background: linear-gradient(135deg, #7C3AED 0%, #14B8A6 100%); }
+        .preview-4 { background: linear-gradient(135deg, #800020 0%, #D4AF37 100%); }
+
+        .option-content {
+            padding: 2rem;
+        }
+
+        .option-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            color: #1a202c;
+            margin-bottom: 0.75rem;
+        }
+
+        .description {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .features li {
+            padding: 0.5rem 0;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li::before {
+            content: '✓';
+            color: #48bb78;
+            font-weight: 700;
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .btn-view {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .recommended {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #48bb78;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 4rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Choose Your Design</h1>
+            <p class="subtitle">Click on any option below to see the full design in a new tab</p>
+        </header>
+
+        <div class="options-grid">
+            <!-- Option 1 -->
+            <div class="option-card">
+                <div class="option-preview preview-1">
+                    <span class="recommended">⭐ RECOMMENDED</span>
+                    🧵
+                </div>
+                <div class="option-content">
+                    <span class="option-number">OPTION 1</span>
+                    <h2>Modern Craft Studio</h2>
+                    <p class="description">Warm, inviting colors with glassmorphic cards and elegant sidebar navigation. Perfect balance of professional and creative.</p>
+                    <ul class="features">
+                        <li>Soft Coral + Sage Green palette</li>
+                        <li>Glassmorphic card effects</li>
+                        <li>Sidebar navigation</li>
+                        <li>Playfair Display + Inter fonts</li>
+                    </ul>
+                    <a href="option1-modern-craft.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+
+            <!-- Option 2 -->
+            <div class="option-card">
+                <div class="option-preview preview-2">📐</div>
+                <div class="option-content">
+                    <span class="option-number">OPTION 2</span>
+                    <h2>Minimalist Scandinavian</h2>
+                    <p class="description">Clean, professional design with lots of white space. Ultra-modern and timeless aesthetic.</p>
+                    <ul class="features">
+                        <li>Deep Navy + Blush + Gold</li>
+                        <li>Minimal borders, perfect alignment</li>
+                        <li>Top navigation</li>
+                        <li>Data-focused approach</li>
+                    </ul>
+                    <a href="option2-minimalist.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+
+            <!-- Option 3 -->
+            <div class="option-card">
+                <div class="option-preview preview-3">🎉</div>
+                <div class="option-content">
+                    <span class="option-number">OPTION 3</span>
+                    <h2>Creative & Playful</h2>
+                    <p class="description">Fun, energetic design with bold colors and playful elements. Makes daily work enjoyable!</p>
+                    <ul class="features">
+                        <li>Purple + Teal + Yellow vibes</li>
+                        <li>Playful icons and emojis</li>
+                        <li>Bold typography</li>
+                        <li>Animated transitions</li>
+                    </ul>
+                    <a href="option3-creative.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+
+            <!-- Option 4 -->
+            <div class="option-card">
+                <div class="option-preview preview-4">✦</div>
+                <div class="option-content">
+                    <span class="option-number">OPTION 4</span>
+                    <h2>Elegant Boutique</h2>
+                    <p class="description">Luxury, high-end feel with refined typography. Perfect for premium custom items.</p>
+                    <ul class="features">
+                        <li>Burgundy + Gold palette</li>
+                        <li>Serif headings (Cormorant)</li>
+                        <li>Centered, elegant layout</li>
+                        <li>Sophisticated spacing</li>
+                    </ul>
+                    <a href="option4-elegant.html" target="_blank" class="btn-view">View Full Design →</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p><strong>Tip:</strong> Show these to your wife and see which one she loves! 💕</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Each design is fully responsive and ready to implement</p>
+        </footer>
+    </div>
+</body>
+</html>

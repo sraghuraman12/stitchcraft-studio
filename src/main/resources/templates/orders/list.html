@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - StitchCraft Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-scissors me-2"></i>StitchCraft Studio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/inventory/fabrics"><i class="fas fa-box me-1"></i> Inventory</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/orders"><i class="fas fa-shopping-cart me-1"></i> Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/designs"><i class="fas fa-palette me-1"></i> Designs</a>
+                    </li>
+                </ul>
+                <span class="navbar-text">
+                    <i class="fas fa-user-circle me-1"></i> Welcome
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col">
+                <h1><i class="fas fa-clipboard-list me-2"></i>Order Management</h1>
+                <p class="stat-note">Track and manage all customer orders</p>
+            </div>
+            <div class="col text-end">
+                <a href="/orders/create" class="btn btn-primary">
+                    <i class="fas fa-plus-circle me-2"></i>New Order
+                </a>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="card border-warning">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Order Date</th>
+                                <th>Due Date</th>
+                                <th>Product Type</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="order : ${orders}">
+                                <td th:text="${order.id}">#001</td>
+                                <td th:text="${order.customer != null ? order.customer.name : 'N/A'}">Customer Name</td>
+                                <td th:text="${order.orderDate}">2024-02-01</td>
+                                <td th:text="${order.dueDate}">2024-02-15</td>
+                                <td th:text="${order.productType}">coozie</td>
+                                <td th:text="${order.quantity}">24</td>
+                                <td>
+                                    <span th:if="${order.status == 'pending'}" class="badge bg-warning">Pending</span>
+                                    <span th:if="${order.status == 'in_progress'}" class="badge bg-info">In Progress</span>
+                                    <span th:if="${order.status == 'completed'}" class="badge bg-success">Completed</span>
+                                    <span th:if="${order.status == 'delivered'}" class="badge bg-primary">Delivered</span>
+                                </td>
+                                <td th:text="'$' + ${order.price}">$288.00</td>
+                                <td>
+                                    <a th:href="@{/orders/{id}(id=${order.id})}" class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <button class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">StitchCraft Studio &copy; 2024 - Orchestrating Creativity with Intelligence</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+</body>
+</html>

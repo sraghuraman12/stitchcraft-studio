@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabrics - StitchCraft Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-scissors me-2"></i>StitchCraft Studio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/inventory/fabrics"><i class="fas fa-box me-1"></i> Inventory</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/orders"><i class="fas fa-shopping-cart me-1"></i> Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/designs"><i class="fas fa-palette me-1"></i> Designs</a>
+                    </li>
+                </ul>
+                <span class="navbar-text">
+                    <i class="fas fa-user-circle me-1"></i> Welcome
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col">
+                <h1><i class="fas fa-cut me-2"></i>Fabric Inventory</h1>
+                <p class="stat-note">Manage your fabric stock and materials</p>
+            </div>
+            <div class="col text-end">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addFabricModal">
+                    <i class="fas fa-plus-circle me-2"></i>Add Fabric
+                </button>
+            </div>
+        </div>
+
+        <!-- Fabrics Table -->
+        <div class="card border-primary">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Color</th>
+                                <th>Quantity (yards)</th>
+                                <th>Cost/Yard</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="fabric : ${fabrics}">
+                                <td th:text="${fabric.name}">Red Fleece</td>
+                                <td th:text="${fabric.type}">fleece</td>
+                                <td th:text="${fabric.color}">red</td>
+                                <td>
+                                    <span th:text="${fabric.quantityYards}">10.5</span>
+                                    <span th:if="${fabric.quantityYards < 2}" class="badge bg-warning ms-2">Low Stock</span>
+                                </td>
+                                <td th:text="'$' + ${fabric.costPerYard}">$12.99</td>
+                                <td th:text="${fabric.location}">Cabinet A</td>
+                                <td>
+                                    <button class="btn btn-sm btn-info" th:onclick="'viewFabric(' + ${fabric.id} + ')'">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" th:onclick="'deleteFabric(' + ${fabric.id} + ')'">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5 py-3 bg-light">
+        <div class="container text-center">
+            <span class="text-muted">StitchCraft Studio &copy; 2024 - Orchestrating Creativity with Intelligence</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script th:src="@{/js/inventory.js}"></script>
+</body>
+</html>

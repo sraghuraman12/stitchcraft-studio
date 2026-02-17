@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "sqlite": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sqlite",
+        "--db-path",
+        "/Users/cheeroo/Documents/personal/AI/Claude/Spring/stitchcraft-studio/database/stitchcraft.db"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/cheeroo/Documents/personal/AI/Claude/Spring/stitchcraft-studio"
+      ]
+    }
+  }
+}

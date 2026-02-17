@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option 2: Minimalist Scandinavian - StitchCraft</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #1B2845;
+            --blush: #FFD6E0;
+            --gold: #C9A96E;
+            --white: #FFFFFF;
+            --gray: #F5F5F7;
+            --text: #1B2845;
+            --text-secondary: #6B7280;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gray);
+            color: var(--text);
+        }
+
+        /* Top Navigation */
+        .topnav {
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding-bottom: 1rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--navy);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 3rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            padding: 2rem;
+            transition: border-color 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--gold);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-change {
+            color: #16A34A;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, var(--navy) 0%, #2D3F5F 100%);
+            color: white;
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .banner-content h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .banner-content p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 0.875rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(201, 169, 110, 0.3);
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .table-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 2rem;
+            background: var(--gray);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1.25rem 2rem;
+            border-top: 1px solid #E5E7EB;
+            color: var(--text);
+        }
+
+        tr:hover {
+            background: #FAFAFA;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            border-radius: 4px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .badge-success { background: #DCFCE7; color: #16A34A; }
+        .badge-warning { background: #FEF3C7; color: #CA8A04; }
+        .badge-info { background: #DBEAFE; color: #2563EB; }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="topnav">
+        <div class="logo">StitchCraft Studio</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active">Dashboard</a>
+            <a href="#" class="nav-link">Inventory</a>
+            <a href="#" class="nav-link">Orders</a>
+            <a href="#" class="nav-link">Designs</a>
+            <a href="#" class="nav-link">Reports</a>
+        </div>
+        <div style="color: var(--text-secondary);">Admin ▾</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <div class="page-title">Dashboard</div>
+            <div class="page-subtitle">Overview of your studio's performance</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Fabrics</div>
+                <div class="stat-value">8</div>
+                <div class="stat-change">+2 this month</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Thread Colors</div>
+                <div class="stat-value">10</div>
+                <div class="stat-change">Well stocked</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Active Orders</div>
+                <div class="stat-value">6</div>
+                <div class="stat-change">+3 this week</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Revenue (MTD)</div>
+                <div class="stat-value">$1,281</div>
+                <div class="stat-change">+12.5%</div>
+            </div>
+        </div>
+
+        <!-- AI Banner -->
+        <div class="banner">
+            <div class="banner-content">
+                <h2>AI-Powered Inventory Analysis</h2>
+                <p>Get intelligent insights about your inventory levels and usage patterns</p>
+            </div>
+            <button class="btn-primary">Run Analysis</button>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <div class="table-title">Recent Orders</div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Eagles Team</strong></td>
+                        <td>Coozie</td>
+                        <td>24</td>
+                        <td><span class="badge badge-success">Completed</span></td>
+                        <td><strong>$288.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sarah Johnson</strong></td>
+                        <td>Custom Monogram</td>
+                        <td>6</td>
+                        <td><span class="badge badge-info">In Progress</span></td>
+                        <td><strong>$72.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dance Studio</strong></td>
+                        <td>Costume Repair</td>
+                        <td>1</td>
+                        <td><span class="badge badge-info">In Progress</span></td>
+                        <td><strong>$45.00</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gift Shop</strong></td>
+                        <td>Bowl Holders</td>
+                        <td>12</td>
+                        <td><span class="badge badge-warning">Pending</span></td>
+                        <td><strong>$180.00</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
